@@ -78,7 +78,8 @@
     "superpowers@claude-plugins-official": true,
     "skill-creator@claude-plugins-official": false,
     "frontend-design@claude-plugins-official": true,
-    "cc-plugin-you-should-know@builtin": true
+    "cc-plugin-you-should-know@builtin": true,
+    "cloudflare@cloudflare": true
   },
   "extraKnownMarketplaces": {
     "superpowers-marketplace": {
@@ -87,6 +88,12 @@
         "repo": "obra/superpowers-marketplace"
       },
       "autoUpdate": true
+    },
+    "cloudflare": {
+      "source": {
+        "source": "github",
+        "repo": "cloudflare/skills"
+      }
     }
   },
   "alwaysThinkingEnabled": false,
