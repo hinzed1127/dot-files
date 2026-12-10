@@ -1,1 +1,1 @@
-../Code/arc-to-notes/arc-tabs-to-json.applescript
+../Code/tabs-to-notes/arc-tabs-to-json.applescript

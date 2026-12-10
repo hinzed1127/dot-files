@@ -1,0 +1,1 @@
+../Code/tabs-to-notes/chrome-tabs-to-json.applescript
