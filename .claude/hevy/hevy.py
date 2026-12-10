@@ -64,7 +64,7 @@ def best_set(sets):
 # --- workouts ---------------------------------------------------------------
 
 def workout_date(workout):
-    return datetime.fromisoformat(workout["start_time"]).date()
+    return datetime.fromisoformat(workout["start_time"]).astimezone().date()
 
 
 def workouts_within_weeks(workouts, weeks, today=None):

@@ -3,7 +3,9 @@
 Pure-function tests use hand-built dicts shaped like the Hevy API responses.
 LiveApiTest talks to the real API (read-only) and is skipped if no key is configured.
 """
+import os
 import sys
+import time
 import unittest
 from datetime import date
 from pathlib import Path
@@ -81,6 +83,21 @@ class WorkoutWindowTest(unittest.TestCase):
 
     def test_workout_date_is_the_calendar_date(self):
         self.assertEqual(hevy.workout_date(self.WORKOUTS[0]), date(2026, 10, 30))
+
+    def test_workout_date_is_in_local_time_not_utc(self):
+        # 7:06 PM on Nov 30 in Chicago is already Dec 1 in UTC.
+        evening = {"start_time": "2026-12-01T01:06:05+00:00"}
+        old_tz = os.environ.get("TZ")
+        os.environ["TZ"] = "America/Chicago"
+        time.tzset()
+        try:
+            self.assertEqual(hevy.workout_date(evening), date(2026, 11, 30))
+        finally:
+            if old_tz is None:
+                del os.environ["TZ"]
+            else:
+                os.environ["TZ"] = old_tz
+            time.tzset()
 
 
 class FindTemplatesTest(unittest.TestCase):
