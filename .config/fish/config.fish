@@ -63,6 +63,14 @@ end
 alias ccwork='set -gx CLAUDE_CODE_USE_BEDROCK 1'
 alias ccpersonal='set -gx CLAUDE_CODE_USE_BEDROCK 0'
 
+# Codex mode: which profile the `codex` function (functions/codex.fish) passes.
+# Profiles live in ~/.codex/bedrock.config.toml and ~/.codex/chatgpt.config.toml.
+if not set -q CODEX_MODE
+    set -gx CODEX_MODE chatgpt
+end
+alias cxwork='set -gx CODEX_MODE bedrock'
+alias cxpersonal='set -gx CODEX_MODE chatgpt'
+
 alias brew-do-spencer-mode='brew update && brew upgrade && brew cleanup'
 alias bdsm='brew-do-spencer-mode'
 
