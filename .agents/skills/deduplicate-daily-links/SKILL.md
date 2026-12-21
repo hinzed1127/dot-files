@@ -11,7 +11,7 @@ Use `scripts/dedup_links.py` for the actual comparison and edit — don't hand-r
 
 ## Finding the notes
 
-Daily notes live in `Daily Notes/` relative to the current working directory, named like `26.06.05.md` (YY.MM.DD format).
+Daily notes live in the notes vault’s `Daily Notes/` directory, named like `26.06.05.md` (YY.MM.DD format). If the current directory contains the intended `Daily Notes/`, use it. Otherwise resolve the vault with `python3 ~/bin/agent-skills.py path notes` and run the commands below from that directory. If the resolver fails, ask Dan for the vault location.
 
 **Default behavior** (no dates specified): find the two most recent files in `Daily Notes/` by modification time:
 
@@ -42,7 +42,7 @@ python3 ~/.agents/skills/deduplicate-daily-links/scripts/dedup_links.py "Daily N
 For multiple reference notes, list them all after the target:
 
 ```bash
-python3 .../dedup_links.py "Daily Notes/26.07.28.md" "Daily Notes/26.07.24.md" "Daily Notes/26.07.22.md" --write
+python3 ~/.agents/skills/deduplicate-daily-links/scripts/dedup_links.py "Daily Notes/26.07.28.md" "Daily Notes/26.07.24.md" "Daily Notes/26.07.22.md" --write
 ```
 
 The callout will list all reference dates: `> Some links carried over from [[26.07.24]], [[26.07.22]]`.

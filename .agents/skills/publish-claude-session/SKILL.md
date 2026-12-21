@@ -11,7 +11,7 @@ Deploys a standalone HTML export of a conversation to a private, unindexed
 Netlify site backed by a private GitHub repo. One page per session, linked
 from a shared index.
 
-**Repo:** `~/Code/claude-sessions-html` (GitHub: `hinzed1127/claude-sessions-html`, private)
+**Repo:** `hinzed1127/claude-sessions-html` on GitHub (private). Resolve its local path with `python3 ~/bin/agent-skills.py path sessions`.
 **Site:** `https://claude-sessions-html.netlify.app`
 
 ## When to use
@@ -25,12 +25,9 @@ when they want it on the dedicated site with a persistent URL.
 
 ## Prerequisites check
 
-If `~/Code/claude-sessions-html` doesn't exist, STOP and tell the user —
-don't recreate it from scratch silently. It should already be `git clone`d
-locally. If it's missing:
-```
-gh repo clone hinzed1127/claude-sessions-html ~/Code/claude-sessions-html
-```
+Resolve the local repository path first. In the examples below, replace `<sessions-repo>` with that path (keep it quoted). If it is missing, run `python3 ~/bin/agent-skills.py setup` to clone the existing GitHub repository.
+
+From the repository directory, run `netlify status` to confirm authentication and the project link. If needed, authenticate with `netlify login` and link the existing project with `netlify link --name claude-sessions-html`. Confirm the link before deploying.
 
 ## Steps
 
@@ -51,20 +48,20 @@ gh repo clone hinzed1127/claude-sessions-html ~/Code/claude-sessions-html
 
 3. **Copy into the repo:**
    ```
-   cp /tmp/<slug>.html ~/Code/claude-sessions-html/pages/<slug>.html
+   cp /tmp/<slug>.html "<sessions-repo>/pages/<slug>.html"
    ```
 
 4. **Register it in the index** using the helper script (handles the HTML
    insertion safely — don't hand-edit `index.html`'s list markup):
    ```
    ~/.agents/skills/publish-claude-session/add-session.sh \
-     ~/Code/claude-sessions-html "<slug>.html" "<Human-readable title>" [YYYY-MM-DD]
+     "<sessions-repo>" "<slug>.html" "<Human-readable title>" [YYYY-MM-DD]
    ```
    Omit the date arg to default to today.
 
 5. **Commit and push:**
    ```
-   cd ~/Code/claude-sessions-html
+   cd "<sessions-repo>"
    git add pages/<slug>.html index.html
    git commit -m "Add session: <human-readable title>"
    git push
@@ -72,7 +69,7 @@ gh repo clone hinzed1127/claude-sessions-html ~/Code/claude-sessions-html
 
 6. **Deploy to Netlify production:**
    ```
-   cd ~/Code/claude-sessions-html
+   cd "<sessions-repo>"
    netlify deploy --prod --dir .
    ```
 

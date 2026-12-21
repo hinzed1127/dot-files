@@ -1,6 +1,6 @@
 ---
 name: daily-session-summary
-description: Creates a daily executive summary of the user’s Claude Code and Codex sessions worked on today. Reads local JSONL session files, extracts what was requested and accomplished in each session, and writes a YYYY.MM.DD-tasks.md file to ~/Documents/md-notes/Daily Summaries/. Use this skill when the user asks to summarize today’s agent sessions, review what was worked on today, create a daily tasks file, or generate an end-of-day summary. Trigger even if the user phrases it casually like "what did we do today" or "recap today's sessions".
+description: Creates a daily executive summary of the user’s Claude Code and Codex sessions worked on today. Reads local JSONL session files, extracts what was requested and accomplished in each session, and writes a YYYY.MM.DD-tasks.md file in the notes vault’s Daily Summaries directory. Use this skill when the user asks to summarize today’s agent sessions, review what was worked on today, create a daily tasks file, or generate an end-of-day summary. Trigger even if the user phrases it casually like "what did we do today" or "recap today's sessions".
 ---
 
 # Daily Session Summary
@@ -9,7 +9,7 @@ The goal is to give the user a clean, readable record of everything accomplished
 
 ## What to produce
 
-Write a Markdown file to `~/Documents/md-notes/Daily Summaries/YYYY.MM.DD-tasks.md` (create the directory if it doesn't exist).
+Resolve the existing notes vault with `python3 ~/bin/agent-skills.py path notes`. Write the Markdown file in its `Daily Summaries/YYYY.MM.DD-tasks.md` subdirectory (create `Daily Summaries` if missing). If the resolver cannot locate the vault, ask Dan for its location before writing.
 
 Use today's actual date for the filename and the `# YYYY-MM-DD Daily Summary` heading.
 

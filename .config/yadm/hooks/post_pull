@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Install shared skill repositories after a successful yadm pull or clone.
+[ "${YADM_HOOK_EXIT:-0}" = 0 ] || exit 0
+exec python3 "${YADM_HOOK_WORK:-$HOME}/bin/agent-skills.py" setup

@@ -20,6 +20,8 @@ Use this when the inbox is dominated by category mail and sender-by-sender (`gma
 
 ## Step 1 — Confirm access & measure the categories
 
+Check that `~/.agents/skills/gmail-category-cleanup/keep_senders.json` exists before running category cleanup. Restore it with `yadm decrypt` if missing.
+
 ```bash
 gws gmail +triage
 python3 ~/.agents/skills/gmail-category-cleanup/count_categories.py
