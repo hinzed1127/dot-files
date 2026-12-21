@@ -77,6 +77,15 @@ alias bdsm='brew-do-spencer-mode'
 # Log gws back in with the Gmail access the gmail-* skills need, plus settings and filters
 alias gws-login='gws auth login --scopes https://www.googleapis.com/auth/gmail.modify,https://www.googleapis.com/auth/gmail.settings.basic'
 
+# Sync private files to the other Mac: ~/.claude/hevy/.env, ~/.claude/hevy/goals.md and the Gmail
+# keep_senders.json (full list in ~/.config/yadm/encrypt). Git ignores them, so a normal push skips them.
+# When: after any of them changes, such as a Hevy progress check-in or a new protected sender.
+# How:  1. On the Mac where it changed, run `yadm-push-private` and enter the yadm encryption password.
+#          Use the same password every time, or the other Mac can't decrypt.
+#       2. On the other Mac, run `yadm pull --ff-only; and yadm decrypt`.
+# Decrypting overwrites that Mac's copies, so don't edit these files on both Macs between syncs.
+alias yadm-push-private='yadm encrypt; and yadm add ~/.local/share/yadm/archive; and yadm commit -m "Update encrypted files" -- ~/.local/share/yadm/archive; and yadm push'
+
 # bun
 set --export BUN_INSTALL "$HOME/.bun"
 set --export PATH $BUN_INSTALL/bin $PATH
