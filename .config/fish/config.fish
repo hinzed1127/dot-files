@@ -74,6 +74,9 @@ alias cxpersonal='set -gx CODEX_MODE chatgpt'
 alias brew-do-spencer-mode='brew update && brew upgrade && brew cleanup'
 alias bdsm='brew-do-spencer-mode'
 
+# Log gws back in with the Gmail access the gmail-* skills need, plus settings and filters
+alias gws-login='gws auth login --scopes https://www.googleapis.com/auth/gmail.modify,https://www.googleapis.com/auth/gmail.settings.basic'
+
 # bun
 set --export BUN_INSTALL "$HOME/.bun"
 set --export PATH $BUN_INSTALL/bin $PATH
