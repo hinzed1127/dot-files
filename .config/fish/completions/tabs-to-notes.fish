@@ -2,7 +2,7 @@
 # as one command per browser. Fish loads completions per command name, so
 # each <browser>-to-notes.fish here is a symlink to this file.
 
-for cmd in arc-to-notes ardia-to-notes chrome-to-notes safari-to-notes
+for cmd in ardia-to-notes chrome-to-notes safari-to-notes
     # Disable file completions; the only positional argument is a date
     complete -c $cmd -f
 
