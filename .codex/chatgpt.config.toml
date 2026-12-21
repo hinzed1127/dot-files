@@ -1,0 +1,4 @@
+# Codex profile: personal ChatGPT subscription (uses the ChatGPT login in auth.json).
+# Use with: codex -p chatgpt
+model_provider = "openai"
+model = "gpt-6.2-sol"
