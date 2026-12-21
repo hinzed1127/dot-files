@@ -25,9 +25,11 @@ yadm decrypt
 python3 ~/bin/agent-skills.py setup
 ```
 
-Use your existing encryption password for `yadm decrypt`. On a fresh installation, the upgrade helper is unnecessary. The setup command also runs after successful yadm pulls and clones. It clones missing Gmail triage, Jane Street agent skills and session publishing repositories and installs Gmail triage's Bun dependencies when needed. Existing checkouts and their local changes are preserved.
+Use your existing encryption password for `yadm decrypt`. On a fresh installation, the upgrade helper is unnecessary. The setup command also runs after successful yadm pulls and clones. It clones missing Gmail triage, Jane Street agent skills, session publishing and Pocket Casts repositories and installs Gmail triage's Bun dependencies when needed. Existing checkouts and their local changes are preserved.
 
 GitHub, Gmail (`gws`), Azure and Netlify authentication remain local to each machine. Before using a publishing skill, authenticate with Netlify and link the sessions project if necessary.
+
+The Pocket Casts skill needs Ardia running and logged in at pocketcasts.com. Its listening data is git-ignored, so run `./export.sh` in `~/Code/pocketcasts-history` on each machine to create it.
 
 ## Local path overrides
 

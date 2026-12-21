@@ -157,6 +157,8 @@ def setup(root):
     ensure_repository(root / 'Code/janestreet-agent-skills',
                       'https://github.com/janestreet/agent_skills.git', 'socratic-tutor/SKILL.md')
     ensure_repository(sessions_path(root), 'https://github.com/hinzed1127/claude-sessions-html.git', 'index.html')
+    ensure_repository(root / 'Code/pocketcasts-history',
+                      'https://github.com/hinzed1127/pocketcasts-history.git', 'library.py')
     if not (gmail / 'node_modules').is_dir():
         subprocess.run(['bun', 'install', '--frozen-lockfile'], cwd=gmail,
                        check=True, env=git_environment())

@@ -174,6 +174,7 @@ class AgentSkillsTests(unittest.TestCase):
                 ('https://github.com/hinzed1127/gmail-triage.git', 'gmail-triage', 'SKILL.md'),
                 ('https://github.com/janestreet/agent_skills.git', 'janestreet-agent-skills', 'socratic-tutor/SKILL.md'),
                 ('https://github.com/hinzed1127/claude-sessions-html.git', 'claude-sessions-html', 'index.html'),
+                ('https://github.com/hinzed1127/pocketcasts-history.git', 'pocketcasts-history', 'library.py'),
             ]
             (Path(temp) / 'tmp').mkdir()
             (Path(temp) / 'cache').mkdir()
@@ -201,6 +202,7 @@ class AgentSkillsTests(unittest.TestCase):
                 self.assertTrue((root / 'Code/gmail-triage/node_modules/fixture-dependency').exists())
                 self.assertTrue((root / 'Code/janestreet-agent-skills/socratic-tutor/SKILL.md').is_file())
                 self.assertTrue((root / 'elsewhere/sessions/index.html').is_file())
+                self.assertTrue((root / 'Code/pocketcasts-history/library.py').is_file())
                 local = root / 'Code/gmail-triage/local.txt'
                 local.write_text('local work')
                 self.helper.setup(root)
