@@ -2,7 +2,7 @@ hs.loadSpoon("AppWindowSwitcher")
     -- :setLogLevel("debug") -- change to "debug" for troubleshooting
     :bindHotkeys({
         ["com.mitchellh.ghostty"]     = {{"cmd", "ctrl", "shift", "alt"}, "g"}, -- Ghostty
-        [{"company.thebrowser.Browser",
+        [{"com.ardia.browser",
           "com.google.Chrome"}]       = {{"cmd", "ctrl", "shift", "alt"}, "b"}, -- Browsers
         [{"com.qobuz.desktop",
           "com.apple.Music"}]       = {{"cmd", "ctrl", "shift", "alt"}, "m"}, -- Music

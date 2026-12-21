@@ -1,1 +1,0 @@
-../Code/tabs-to-notes/arc-tabs-to-json.applescript
