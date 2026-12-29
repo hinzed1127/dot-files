@@ -14,6 +14,7 @@ set -gx HOME (path resolve (mktemp -d))
 set -g cache $HOME/.aws/sso/cache
 mkdir -p $cache $HOME/proj $HOME/repo
 git init -q -b main $HOME/repo
+source $fish_dir/functions/aws_sso_expiry.fish
 source $fish_dir/functions/fish_prompt.fish
 
 function reset_env

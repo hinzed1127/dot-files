@@ -49,15 +49,10 @@ function fish_prompt --description 'Write out the prompt'
 end
 
 function __fish_prompt_aws_color --description 'Color for AWS_PROFILE: green if the SSO session is valid, red if not, red background for prod'
-    # All profiles in ~/.aws/config share the "nj" sso-session. The AWS CLI names
-    # a session's cache file after the sha1 of its name; this is sha1("nj").
-    set -l cache_file ~/.aws/sso/cache/029a55633b5f056d2e17ce0ebe0382658a9af06d.json
     set -l expires 0
-    if test -r $cache_file
-        # 2026-12-21T23:33:58Z becomes 20261221233358, so it compares as a number.
-        set -l expires_at (string match -rg '"expiresAt": *"([^"]+)"' <$cache_file)
-        and set expires (string replace -ra '\D' '' $expires_at)
-    end
+    # 2026-12-21T23:33:58Z becomes 20261221233358, so it compares as a number.
+    set -l expires_at (aws_sso_expiry)
+    and set expires (string replace -ra '\D' '' $expires_at)
     set -l valid no
     if test $expires -gt (date -u +%Y%m%d%H%M%S)
         set valid yes
