@@ -25,38 +25,53 @@ function fish_prompt --description 'Write out the prompt'
     set -l statusb_color (set_color $bold_flag $fish_color_status)
     set -l prompt_status (__fish_print_pipestatus "[" "]" "|" "$status_color" "$statusb_color" $last_pipestatus)
 
-    set -l keycap (printf "\U2731")
-    set -l cc_tag "[$keycap personal]"
+    # Only show what differs from the usual: a local shell with Claude Code and Codex in personal mode.
+    set -l segments
+    if set -q SSH_CONNECTION
+        set -a segments (prompt_login)
+    end
+    set -a segments (set_color $color_cwd)(prompt_pwd)$normal"$(fish_vcs_prompt)"$normal
+    if test -n "$prompt_status"
+        set -a segments $prompt_status
+    end
     if test "$CLAUDE_CODE_USE_BEDROCK" = 1
-        set cc_tag "[$keycap work]"
+        set -a segments cc:work
     end
-
     # Codex mode set by cxwork / cxpersonal (see functions/codex.fish)
-    set -l cx_tag
-    switch "$CODEX_MODE"
-        case bedrock
-            set cx_tag "[cx work]"
-        case chatgpt
-            set cx_tag "[cx personal]"
+    if test "$CODEX_MODE" = bedrock
+        set -a segments cx:work
+    end
+    if test -n "$AWS_PROFILE"
+        set -a segments (__fish_prompt_aws_color)$AWS_PROFILE$normal
     end
 
-    # AWS profile indicator with session status color
-    set -l aws_profile $AWS_PROFILE
-    if test -z "$aws_profile"
-        set aws_profile "(none)"
+    echo -n -s (string join ' ' $segments) $suffix ' '
+end
+
+function __fish_prompt_aws_color --description 'Color for AWS_PROFILE: green if the SSO session is valid, red if not, red background for prod'
+    # All profiles in ~/.aws/config share the "nj" sso-session. The AWS CLI names
+    # a session's cache file after the sha1 of its name; this is sha1("nj").
+    set -l cache_file ~/.aws/sso/cache/029a55633b5f056d2e17ce0ebe0382658a9af06d.json
+    set -l expires 0
+    if test -r $cache_file
+        # 2026-12-21T23:33:58Z becomes 20261221233358, so it compares as a number.
+        set -l expires_at (string match -rg '"expiresAt": *"([^"]+)"' <$cache_file)
+        and set expires (string replace -ra '\D' '' $expires_at)
     end
-    set -l aws_color red
-    # Check session expiry from SSO cache without a network call
-    if type -q jq; and type -q python3
-        set -l expires (jq -r 'select(has("accessToken")) | .expiresAt' ~/.aws/sso/cache/*.json 2>/dev/null | sort -r | head -1)
-        if test -n "$expires"; and test "$expires" != "null"
-            set -l is_valid (python3 -c "from datetime import datetime, timezone; exp = datetime.fromisoformat('$expires'.replace('Z', '+00:00')); print('yes' if exp > datetime.now(timezone.utc) else 'no')" 2>/dev/null)
-            if test "$is_valid" = "yes"
-                set aws_color green
-            end
+    set -l valid no
+    if test $expires -gt (date -u +%Y%m%d%H%M%S)
+        set valid yes
+    end
+
+    if string match -qi '*prod*' $AWS_PROFILE
+        if test $valid = yes
+            set_color --background red white
+        else
+            set_color --background red black
         end
+    else if test $valid = yes
+        set_color green
+    else
+        set_color red
     end
-    set -l aws_tag "⛅ "(set_color $aws_color)$aws_profile$normal
-
-    echo -n -s (prompt_login)' ' (set_color $color_cwd) (prompt_pwd) $normal (fish_vcs_prompt) $normal " "$prompt_status $cc_tag $cx_tag $aws_tag $suffix " "
 end
